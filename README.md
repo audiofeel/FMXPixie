@@ -1,5 +1,9 @@
 # FMXPixie
 
+<p align="center">
+  <img src="Examples/Files/setup.ico" alt="FMXPixie" width="160">
+</p>
+
 > **DLL на Delphi / FireMonkey для создания полноценных интерфейсов установщиков с помощью Inno Setup.**
 
 FMXPixie предоставляет Windows-приложениям доступ к формам FireMonkey, элементам управления, компонентам отрисовки и вспомогательным службам через DLL и соответствующий интерфейс Inno Setup Pascal Script.
