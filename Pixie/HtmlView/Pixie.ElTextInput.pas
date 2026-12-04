@@ -1099,8 +1099,10 @@ begin
   Result := False;
   if IsDisabled or FReadOnly then
     Exit;
-  if (Length(UTF8Char) = 1) and (Byte(UTF8Char[1]) < 32) then
+
+  if (Length(UTF8Char) = 1) and (Ord(UTF8Char[1]) < 32) then
     Exit;
+
   InsertText(UTF8Char);
   Result := True;
 end;
