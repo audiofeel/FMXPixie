@@ -490,8 +490,10 @@ begin
     MsgView.OnElementClick(@ElementClick);
     MsgView.OnMouseDown(@MessageMouseDown);
     MsgView.LoadFromString(BuildMessageHtml);
+
     MsgFormCreated := True;
   end;
+
   View.ResetMouseState;
   MsgForm.Show;
 end;
