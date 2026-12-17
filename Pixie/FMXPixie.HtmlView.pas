@@ -61,6 +61,7 @@ type
     procedure SetAutoScrollEdge(FValue: Integer); stdcall;
     procedure SetAutoScrollAccelThreshold(FValue: Integer); stdcall;
     procedure SetAutoScrollAccelMax(FValue: Integer); stdcall;
+    procedure ResetMouseState; stdcall;
     procedure Opacity(FOpacity: Single); stdcall;
     procedure RotationAngle(FValue: Single); stdcall;
     procedure RotationCenter(X, Y: Single); stdcall;
@@ -108,7 +109,6 @@ type
     procedure OnKeyUp(Event: TKeyEvent); stdcall;
     procedure OnResize(Event: TNotifyEvent); stdcall;
     function Handle: TFmxObject; stdcall;
-    procedure ResetMouseState; stdcall;
   end;
 
   TFPixieHtmlView = class(TInterfacedObject, FPixieHtmlView)
@@ -166,6 +166,7 @@ type
     procedure SetAutoScrollEdge(FValue: Integer); stdcall;
     procedure SetAutoScrollAccelThreshold(FValue: Integer); stdcall;
     procedure SetAutoScrollAccelMax(FValue: Integer); stdcall;
+    procedure ResetMouseState; stdcall;
     procedure Opacity(FOpacity: Single); stdcall;
     procedure RotationAngle(FValue: Single); stdcall;
     procedure RotationCenter(X, Y: Single); stdcall;
@@ -213,7 +214,6 @@ type
     procedure OnKeyUp(Event: TKeyEvent); stdcall;
     procedure OnResize(Event: TNotifyEvent); stdcall;
     function Handle: TFmxObject; stdcall;
-    procedure ResetMouseState; stdcall;
   end;
 
   // =============================================================================
@@ -656,6 +656,12 @@ begin
   ControlPixieHtmlView.AutoScrollAccelMax := FValue;
 end;
 
+procedure TFPixieHtmlView.ResetMouseState;
+begin
+  if ControlPixieHtmlView <> nil then
+    ControlPixieHtmlView.ResetMouseState;
+end;
+
 procedure TFPixieHtmlView.Opacity(FOpacity: Single);
 begin
   ControlPixieHtmlView.Opacity := FOpacity;
@@ -947,12 +953,6 @@ end;
 function TFPixieHtmlView.Handle: TFmxObject;
 begin
   Result := TFmxObject(ControlPixieHtmlView);
-end;
-
-procedure TFPixieHtmlView.ResetMouseState;
-begin
-  if ControlPixieHtmlView <> nil then
-    ControlPixieHtmlView.ResetMouseState;
 end;
 
 // =============================================================================
