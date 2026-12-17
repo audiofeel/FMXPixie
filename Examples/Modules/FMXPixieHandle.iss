@@ -1,7 +1,7 @@
 
 // =============================================================================
 //  FMXPixie Handle
-//  Last Updated : 2026-12-17
+//  Last Updated : 2026-17-12
 // =============================================================================
 
 [Code]
@@ -176,6 +176,7 @@ type
     procedure SetAutoScrollEdge(FValue: Integer);
     procedure SetAutoScrollAccelThreshold(FValue: Integer);
     procedure SetAutoScrollAccelMax(FValue: Integer);
+    procedure ResetMouseState;
     procedure Opacity(FOpacity: Single);
     procedure RotationAngle(FValue: Single);
     procedure RotationCenter(X, Y: Single);
@@ -223,7 +224,6 @@ type
     procedure OnKeyUp(Event: TKeyEventF);
     procedure OnResize(Event: TNotifyEvent);
     function Handle: TFmxObject;
-    procedure ResetMouseState;
   end;
 
 function InitPixieHtmlView: FPixieHtmlView;
