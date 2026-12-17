@@ -162,7 +162,6 @@ type
 
     procedure RegisterImage(const Name: string; Stream: TStream);
     procedure UnregisterImage(const Name: string);
-    procedure ResetMouseState;
 
     property Document: TPixieDocument read GetDocument;
     property Scrollbar: TPixieScrollbarSettings read GetScrollbar;
@@ -221,6 +220,8 @@ type
     property TabOrder;
     property Visible;
     property Width;
+
+    procedure ResetMouseState;
 
     property OnClick;
     property OnDblClick;
@@ -844,17 +845,17 @@ begin
     FCore.HandleMouseLeave;
 end;
 
-procedure TPixieHtmlViewBase.ResetMouseState;
-begin
-  if FCore <> nil then
-    FCore.HandleMouseLeave;
-end;
-
 procedure TPixieHtmlViewBase.Resize;
 begin
   inherited Resize;
   if FCore <> nil then
     FCore.HandleResize;
+end;
+
+procedure TPixieHtmlViewBase.ResetMouseState;
+begin
+  if FCore <> nil then
+    FCore.HandleMouseLeave;
 end;
 
 // ---------------------------------------------------------------------------
