@@ -755,6 +755,7 @@ begin
     Exit;
 
   EnableWindow(FOwnerHWND, True);
+
   Action := TCloseAction.caHide;
 end;
 
@@ -890,9 +891,6 @@ procedure TFMsgForm.Show;
 begin
   if not FormReady then
     Exit;
-
-  RedrawWindow(FOwnerHWND, nil, 0,
-    RDW_INVALIDATE or RDW_UPDATENOW or RDW_ALLCHILDREN);
 
   EnableWindow(FOwnerHWND, False);
 
