@@ -1,7 +1,7 @@
 
 // =============================================================================
 //  FMXPixie Handle
-//  Last Updated : 2026-16-11
+//  Last Updated : 2026-12-17
 // =============================================================================
 
 [Code]
@@ -223,6 +223,7 @@ type
     procedure OnKeyUp(Event: TKeyEventF);
     procedure OnResize(Event: TNotifyEvent);
     function Handle: TFmxObject;
+    procedure ResetMouseState;
   end;
 
 function InitPixieHtmlView: FPixieHtmlView;

@@ -492,6 +492,7 @@ begin
     MsgView.LoadFromString(BuildMessageHtml);
     MsgFormCreated := True;
   end;
+  View.ResetMouseState;
   MsgForm.Show;
 end;
 

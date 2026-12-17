@@ -20,17 +20,17 @@ The project-specific FMXPixie adapter units in the Pixie tree are separate integ
 
 - Upstream: [HemulGM/FMXInput](https://github.com/HemulGM/FMXInput).
 - Included source: ThirdParty/FMXInput/FMXInput.pas and ThirdParty/FMXInput/FMXInput.Windows.pas.
-- Upstream revision recorded by the vendored README: bcb3d5bf3617edc59410904b8780e0e58c9bd093.
+- Upstream revision used for the vendored files: [bcb3d5bf3617edc59410904b8780e0e58c9bd093](https://github.com/HemulGM/FMXInput/commit/bcb3d5bf3617edc59410904b8780e0e58c9bd093) (2026-10-15). The two included units match the source contents at that revision; only BOM/line-ending representation differs.
 - License: MIT, Copyright (c) 2026 HemulGM. The original license is retained at [ThirdParty/FMXInput/LICENSE](ThirdParty/FMXInput/LICENSE).
 
-The included units are identified by the vendored README as an unmodified Windows-only subset. The FMXPixie service wrapper is in Custom/FMXPixie.Input.pas.
+Only the Windows backend units are included; the other upstream platform backends are not part of this repository's Win32/Win64 build. See the local [vendored subset notes](ThirdParty/FMXInput/README.md). The FMXPixie service wrapper is `ThirdParty/FMXPixie.Input.pas`.
 
 ## Audio components
 
 ### FMXAudioLib — HemulGM
 
 - Upstream: [HemulGM/FMXAudioLib](https://github.com/HemulGM/FMXAudioLib).
-- Selected source files: Custom/AudioPlayer/Source/.
+- Selected source files: ThirdParty/AudioPlayer/Source/.
 - License status: the upstream repository currently has no LICENSE file and does not declare a repository license. The license for FMXAudioLib-authored portions is therefore not explicitly specified by that repository. Do not assume that the root FMXPixie MIT license grants rights to redistribute those portions. Obtain permission or licensing clarification from the upstream author before redistributing the affected source or binaries.
 
 The following six MP3 decoder units explicitly identify their code as translated from [minimp3](https://github.com/lieff/minimp3) and state **CC0 1.0 Universal** in their own source headers:
@@ -49,10 +49,10 @@ Other selected units in the same folder, including FMXAudio.Audio.PCM.pas, FMXAu
 ### PCMAudio — HemulGM
 
 - Upstream: [HemulGM/PCMAudio](https://github.com/HemulGM/PCMAudio).
-- Included source: selected PCM backend units under Custom/AudioPlayer/Dependencies/PCMAudio/.
+- Included source: selected PCM backend units under ThirdParty/AudioPlayer/Dependencies/PCMAudio/.
 - License: MIT, Copyright (c) 2026 HemulGM.
 
-The upstream license text is included at [Custom/AudioPlayer/Dependencies/PCMAudio/LICENSE](Custom/AudioPlayer/Dependencies/PCMAudio/LICENSE). Retain it with redistributed copies of PCMAudio source.
+The upstream license text is included at [ThirdParty/AudioPlayer/Dependencies/PCMAudio/LICENSE](ThirdParty/AudioPlayer/Dependencies/PCMAudio/LICENSE). Retain it with redistributed copies of PCMAudio source.
 
 ## MfPack — FactoryX
 
@@ -67,19 +67,19 @@ The upstream license text is included at [Custom/AudioPlayer/Dependencies/PCMAud
 
 - Related file: Fix/FMX.Platform.Win.pas.
 - This is a modified Embarcadero FireMonkey Windows platform unit. It retains the Embarcadero copyright notice and the statement “All rights reserved”.
-- It is **not** covered by the root FMXPixie MIT license. Use and redistribution must comply with the applicable RAD Studio license and Embarcadero distribution requirements. See [Embarcadero Software License Requirements](https://docwiki.embarcadero.com/RADStudio/Athens/en/Software_License_Requirements).
+- It is **not** covered by the root FMXPixie MIT license. Use and redistribution must comply with the applicable RAD Studio license and Embarcadero distribution requirements. See [Embarcadero Software License Requirements](https://docwiki.embarcadero.com/RADStudio/Florence/en/Software_License_Requirements).
 
 ## Files shared with FMXBridge
 
 The current main snapshots of FMXPixie and [FMXBridge](https://github.com/audiofeel/FMXBridge) were compared by Git blob SHA. The following 16 files are byte-for-byte identical in the two repositories:
 
 - Fix/FMX.Platform.Win.pas.
-- Four files under Custom/AudioPlayer/Dependencies/PCMAudio/:
+- Four files under ThirdParty/AudioPlayer/Dependencies/PCMAudio/:
   - PCM.Audio.Backend.pas
   - PCM.Audio.Factory.pas
   - PCM.Audio.Windows.MMSystem.pas
   - PCM.Audio.pas
-- Eleven files under Custom/AudioPlayer/Source/:
+- Eleven files under ThirdParty/AudioPlayer/Source/:
   - FMXAudio.Audio.PCM.pas
   - FMXAudio.MP3.BitStream.pas
   - FMXAudio.MP3.Frame.pas

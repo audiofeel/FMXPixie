@@ -21,7 +21,7 @@ The project output directories are:
 - Win32\Release\
 - Win64\Release\
 
-The project search path includes the local Pixie source, the vendored Windows FMXInput units, the selected FMXAudioLib source, the PCMAudio subset, and Fix\FMX.Platform.Win.pas. A separate component-palette installation is not required.
+The project search path includes the Pixie source tree, the Windows FMXInput subset in ThirdParty\FMXInput, selected FMXAudioLib units in ThirdParty\AudioPlayer\Source, the PCMAudio subset in ThirdParty\AudioPlayer\Dependencies\PCMAudio, MfPack declarations in ThirdParty\MfPack, and Fix\FMX.Platform.Win.pas. A separate component-palette installation for Pixie or FMXInput is not required.
 
 The project file also contains IDE package configuration entries. If a build on another RAD Studio installation reports a missing package, inspect the actual compiler diagnostic and the active package/linker settings rather than assuming that every package name stored in the project is a source dependency.
 
@@ -88,7 +88,7 @@ Use the FPixieHtmlView, FPixieDocument, FPixieElement, and component interfaces 
 
 ## 6. Input service lifecycle
 
-The input wrapper uses the Windows FMXInput backend and can poll with an FMX timer. Follow the vendored [FMXInput README](ThirdParty/FMXInput/README.md):
+The input wrapper uses the vendored Windows FMXInput subset and polls through an FMX timer. See the local [FMXInput integration notes](ThirdParty/FMXInput/README.md) for the exact files and upstream revision:
 
 - Create and use the input manager on the main/UI thread.
 - Stop polling before shutdown.

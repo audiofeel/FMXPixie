@@ -19,10 +19,11 @@ FMXPixie предназначен прежде всего для Inno Setup. П�
 
 ## Возможности
 
-- **Отрисовка HTML и CSS** — загрузка HTML из строки или файла, установка базового URL и пользовательских CSS-стилей, работа с обёртками документа и DOM-элементов, поиск элементов с помощью CSS-селекторов, пакетное обновление DOM, обработка ссылок и событий элементов, управление масштабом и прокруткой, экспорт отрисованного содержимого в PDF или PNG.
+- **Отрисовка HTML и CSS** — загрузка HTML из строки или файла, установка базового URL и пользовательских CSS-стилей, работа с обёртками документа и DOM-элементов, поиск элементов с помощью CSS-селекторов, пакетное обновление DOM, обработка ссылок и событий элементов, управление масштабом и прокруткой, сброс состояний hover/active перед переключением окон, экспорт отрисованного содержимого в PDF или PNG.
 - **Взаимодействие и переходы CSS** — состояния hover, визуальные эффекты, примеры переходов и изменения компоновки.
 - **Отрисовка SVG** — отображение SVG через специализированный FMX-компонент с настройками выравнивания и размеров.
 - **Отрисовка Markdown** — отображение Markdown с помощью парсера Pixie Markdown и FMX-компонента.
+- **FMX Layout** — обёртка `FLayout` для размещения и настройки обычного FMX `TLayout`, включая размеры, выравнивание, отступы, видимость и события мыши.
 - **PaintBox** — рисование контуров и фигур, заливка и обводка, отрисовка изображений через API на основе Canvas.
 - **TagBar** — интерактивные теги с настраиваемыми цветами, значками, отметкой выбора, событиями редактирования и прокруткой.
 - **Аудио MP3** — FMX-обёртка аудиоплеера с управлением воспроизведением и громкостью.
@@ -73,10 +74,10 @@ FMXPixie предназначен прежде всего для Inno Setup. П�
 
 ## Требования
 
-- **Embarcadero RAD Studio 13.2 / Delphi с FireMonkey.** Включённый в репозиторий файл подключения указывает сборку компилятора `37.0.60952.8797`, RTM Update 2.
+- **Embarcadero RAD Studio 13.2 / Delphi 37.0 с FireMonkey.** Точная сборка IDE не фиксируется в `FMXPixieHandle.iss`: этот файл содержит объявления интерфейсов Pascal Script.
 - **Windows, Win32 и Win64.** Проект настроен для сборки 32-разрядной и 64-разрядной DLL.
 - **Inno Setup** — необходим для компиляции и запуска примеров `.iss`. Разрядность выбранной DLL должна соответствовать разрядности процесса Setup.
-- Проект использует локальные исходники из `ThirdParty/FMXInput`, `ThirdParty/MfPack`, `Custom/AudioPlayer/Source` и `Custom/AudioPlayer/Dependencies/PCMAudio`; эти каталоги включены в пути поиска проекта.
+- Проект использует локальные исходники из `ThirdParty/FMXInput`, `ThirdParty/MfPack`, `ThirdParty/AudioPlayer/Source` и `ThirdParty/AudioPlayer/Dependencies/PCMAudio`, а также модифицированный платформенный модуль `Fix/FMX.Platform.Win.pas`; соответствующие каталоги включены в пути поиска проекта.
 
 Отдельная установка компонентов Pixie или FMXInput в палитру компонентов RAD Studio не требуется.
 
@@ -90,13 +91,16 @@ FMXPixie предназначен прежде всего для Inno Setup. П�
 | `FMXPixie.dproj` | Настройки проекта RAD Studio. |
 | [`Examples/Modules/FMXPixieHandle.iss`](Examples/Modules/FMXPixieHandle.iss) | Объявления интерфейсов и импортируемых внешних функций для Inno Setup. |
 | `Forms/` | FMX-формы, вспомогательные средства DWM, поддержка курсора и утилиты Windows. |
-| `FMX/` | Интеграция с системными возможностями FMX. |
+| `FMX/` | Обёртка `FLayout` для `TLayout`, FMX-таймер и секундомер. |
 | `Pixie/Common/` | Общие примитивы отрисовки, изображения, цвета, шрифты, SVG и поддержка WebP из движка Pixie. |
 | `Pixie/HtmlView/` | Разбор HTML/CSS, компоновка, DOM, отрисовка и экспорт PDF. |
 | `Pixie/Markdown/` | Парсер Markdown и интеграция с FMX-представлением. |
 | `Pixie/SvgView/`, `Pixie/PaintBox/`, `Pixie/TagBar/` | Дополнительные средства отрисовки и элементы управления FMX. |
-| `Custom/` | Обёртки FMXPixie, аудиоплеер, ввод, системная информация и вспомогательные модули. |
-| `ThirdParty/FMXInput/` | Включённые в репозиторий исходники Windows-версии FMXInput и лицензия MIT. |
+| `Custom/` | Сведения о системе и накопителях, файловые функции и форматирование размеров/частот. |
+| `ThirdParty/FMXInput/` | Два модуля Windows-версии FMXInput (`FMXInput.pas`, `FMXInput.Windows.pas`) и лицензия MIT. |
+| `ThirdParty/AudioPlayer/` | Выбранные исходники FMXAudioLib и PCMAudio; отдельные условия лицензирования указаны в `THIRD-PARTY-NOTICES.md`. |
+| `ThirdParty/FMXPixie.AudioPlayer.pas` | FMXPixie-обёртка MP3-плеера. |
+| `ThirdParty/FMXPixie.Input.pas` | FMXPixie-обёртка службы ввода. |
 | `ThirdParty/MfPack/` | API-декларации Media Foundation, основанные на MfPack, и интеграционный модуль `TVideoPlayer`; лицензии и уведомления см. в `THIRD-PARTY-NOTICES.md`. |
 | `ThirdParty/FMXPixie.VideoBackground.pas` | FMX-обёртка `FVideoBackground` поверх `TVideoPlayer`. |
 | `Fix/FMX.Platform.Win.pas` | Изменённый платформенный модуль Windows из Embarcadero FireMonkey; распространяется на отдельных условиях. |
@@ -154,7 +158,7 @@ end;
 
 Текущий файл подключения предоставляет процедуры `FMXPixieShutDown` и `FMXPixieShutDownUn`. Они вызывают экспорт DLL для завершения работы, а затем вызывают Windows `EndTask` для окна выполнения Setup или Uninstall. Это вспомогательные процедуры завершения работы окна хост-приложения, а не универсальные обёртки `UnloadDLL` и не гарантия безопасной выгрузки произвольной DLL.
 
-Для службы устройств ввода остановите опрос состояния и вызовите `FInput.Shutdown` до выгрузки FMXPixie, Сначала остановите опрос состояния и вызовите `FInput.Shutdown`; не выгружайте DLL, пока служба ввода или её объекты ещё используются. Перед завершением процесса хоста уничтожьте объекты FMX и остановите таймеры и службы.
+Для службы устройств ввода сначала остановите опрос и вызовите `FInput.Shutdown`. Не выгружайте DLL, пока объекты и обратные вызовы службы ещё используются. Перед завершением процесса остановите таймеры и другие службы и завершите работу созданных объектов FMX.
 
 ## Модель API
 
@@ -163,8 +167,8 @@ DLL предоставляет фабричные функции, в том чи
 - `InitFormHandle` и `InitMsgFormHandle`
 - `InitPixieHtmlView`, `InitPixieElementList`, `InitPixieElement` и `InitPixieDocument`
 - `InitPixieSvgView`, `InitPixieMarkdownView`, `InitPixieTagBar` и `InitPixiePaintBox`
-- `InitPixieAudioPlayer` и `InitInput`
-- `InitTimer`, `InitStopwatch`, `InitStorageInfo` и `InitSystemInfo`
+- `InitPixieAudioPlayer`, `InitInput` и `InitVideoBackground`
+- `InitLayoutHandle`, `InitTimer`, `InitStopwatch`, `InitStorageInfo` и `InitSystemInfo`
 
 Слой интерфейсов использует интерфейсы `IUnknown` с GUID и дескрипторы объектов FMX размером с указатель. Файл подключения объявляет соответствующие типы и импорты Pascal Script, включая параметры `WideString` и сигнатуры обратных вызовов. Используйте эти объявления без изменений: не заменяйте типы строк или указателей другими представлениями.
 

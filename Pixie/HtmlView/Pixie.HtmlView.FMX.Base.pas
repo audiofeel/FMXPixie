@@ -162,6 +162,7 @@ type
 
     procedure RegisterImage(const Name: string; Stream: TStream);
     procedure UnregisterImage(const Name: string);
+    procedure ResetMouseState;
 
     property Document: TPixieDocument read GetDocument;
     property Scrollbar: TPixieScrollbarSettings read GetScrollbar;
@@ -839,6 +840,12 @@ end;
 procedure TPixieHtmlViewBase.DoMouseLeave;
 begin
   inherited;
+  if FCore <> nil then
+    FCore.HandleMouseLeave;
+end;
+
+procedure TPixieHtmlViewBase.ResetMouseState;
+begin
   if FCore <> nil then
     FCore.HandleMouseLeave;
 end;

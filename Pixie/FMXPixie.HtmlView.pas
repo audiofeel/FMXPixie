@@ -108,6 +108,7 @@ type
     procedure OnKeyUp(Event: TKeyEvent); stdcall;
     procedure OnResize(Event: TNotifyEvent); stdcall;
     function Handle: TFmxObject; stdcall;
+    procedure ResetMouseState; stdcall;
   end;
 
   TFPixieHtmlView = class(TInterfacedObject, FPixieHtmlView)
@@ -212,6 +213,7 @@ type
     procedure OnKeyUp(Event: TKeyEvent); stdcall;
     procedure OnResize(Event: TNotifyEvent); stdcall;
     function Handle: TFmxObject; stdcall;
+    procedure ResetMouseState; stdcall;
   end;
 
   // =============================================================================
@@ -945,6 +947,12 @@ end;
 function TFPixieHtmlView.Handle: TFmxObject;
 begin
   Result := TFmxObject(ControlPixieHtmlView);
+end;
+
+procedure TFPixieHtmlView.ResetMouseState;
+begin
+  if ControlPixieHtmlView <> nil then
+    ControlPixieHtmlView.ResetMouseState;
 end;
 
 // =============================================================================
