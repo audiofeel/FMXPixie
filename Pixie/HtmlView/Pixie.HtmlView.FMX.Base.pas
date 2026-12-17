@@ -160,6 +160,8 @@ type
     constructor Create(AOwner: TComponent); override;
     destructor Destroy; override;
 
+    procedure ResetMouseState;
+
     procedure RegisterImage(const Name: string; Stream: TStream);
     procedure UnregisterImage(const Name: string);
 
@@ -220,8 +222,6 @@ type
     property TabOrder;
     property Visible;
     property Width;
-
-    procedure ResetMouseState;
 
     property OnClick;
     property OnDblClick;
